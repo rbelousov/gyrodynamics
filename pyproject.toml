@@ -1,0 +1,46 @@
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[project]
+name = "gyrodynamics"
+version = "0.0.0"
+description = "Numerical methods for analysis of the modified Brownian gyrator"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "jupyterlab",
+    "ipywidgets"
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "format-docstring"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.format_docstring]
+docstring_style = "google"
+line_length = 88
+fix_rst_backticks = false
+include_arg_types = false
+include_arg_defaults = false
+include_return_and_yield_types = false
+exclude = "\\.git|\\.venv|__pycache__"
+
+[tool.ruff]
+src = ["src", "tests", "scripts"]
+include = ["**/*.py", "**/*.ipynb"]
+
+[tool.ruff.lint]
+extend-select = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+docstring-code-format = true
